@@ -1,0 +1,18 @@
+{
+  "source": "fde-workbench/frontend",
+  "source_version": "0.2.0-alpha.6",
+  "files": {
+    "index.html": {
+      "sha256": "7e3407040d641602b98f3fe7c1c63aaec143ff5e0999ed75b49e39a5f2e19540",
+      "size": 4955
+    },
+    "app.js": {
+      "sha256": "1fe38e2e5e9ae836dc177d101ddc36697cd64685671f120e74d1d3ab21bff8a5",
+      "size": 83263
+    },
+    "style.css": {
+      "sha256": "011e8e580b395baa78f48b44a4d5c8d6a5ce6fb79259ec5571a7e9dfb8add993",
+      "size": 35715
+    }
+  }
+}

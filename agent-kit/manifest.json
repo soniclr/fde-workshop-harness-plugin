@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "references": {
+    "workspace_reading": "skills/fde-workspace-review/references/workspace-reading.md"
+  },
+  "skills": [
+    {
+      "name": "fde-project-workflow",
+      "file": "skills/fde-project-workflow/SKILL.md",
+      "scopes": [
+        "project"
+      ]
+    },
+    {
+      "name": "fde-workspace-review",
+      "file": "skills/fde-workspace-review/SKILL.md",
+      "scopes": [
+        "workspace"
+      ]
+    },
+    {
+      "name": "fde-project-init",
+      "file": "skills/fde-project-init/SKILL.md",
+      "scopes": [
+        "project",
+        "workspace"
+      ]
+    },
+    {
+      "name": "fde-project-report",
+      "file": "skills/fde-project-report/SKILL.md",
+      "scopes": [
+        "project"
+      ]
+    },
+    {
+      "name": "fde-stakeholder-map",
+      "file": "skills/fde-stakeholder-map/SKILL.md",
+      "scopes": [
+        "project"
+      ]
+    },
+    {
+      "name": "fde-scenario-assessment",
+      "file": "skills/fde-scenario-assessment/SKILL.md",
+      "scopes": [
+        "project"
+      ]
+    },
+    {
+      "name": "fde-cost-estimate",
+      "file": "skills/fde-cost-estimate/SKILL.md",
+      "scopes": [
+        "project"
+      ]
+    },
+    {
+      "name": "fde-commercial-management",
+      "file": "skills/fde-commercial-management/SKILL.md",
+      "scopes": [
+        "project",
+        "workspace"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "key": "project.read",
+      "name": "fde_project_read",
+      "module": "src/project-assistant.js",
+      "scopes": [
+        "project"
+      ],
+      "access": "read"
+    },
+    {
+      "key": "project.sources",
+      "name": "fde_project_sources",
+      "module": "src/project-assistant.js",
+      "scopes": [
+        "project"
+      ],
+      "access": "authorized-materials"
+    },
+    {
+      "key": "project.analyze",
+      "name": "fde_project_analyze",
+      "module": "src/professional-calculations.js",
+      "scopes": [
+        "project"
+      ],
+      "access": "read"
+    },
+    {
+      "key": "project.note",
+      "name": "fde_project_note",
+      "module": "src/project-assistant.js",
+      "scopes": [
+        "project"
+      ],
+      "access": "explicit-request"
+    },
+    {
+      "key": "project.task",
+      "name": "fde_project_task",
+      "module": "src/project-assistant.js",
+      "scopes": [
+        "project"
+      ],
+      "access": "explicit-request"
+    },
+    {
+      "key": "project.progress",
+      "name": "fde_project_task_progress",
+      "module": "src/project-assistant.js",
+      "scopes": [
+        "project"
+      ],
+      "access": "explicit-request"
+    },
+    {
+      "key": "project.propose",
+      "name": "fde_project_propose",
+      "module": "src/project-assistant.js",
+      "scopes": [
+        "project"
+      ],
+      "access": "candidate"
+    },
+    {
+      "key": "project.prepare",
+      "name": "fde_project_prepare_confirmation",
+      "module": "src/project-assistant.js",
+      "scopes": [
+        "project"
+      ],
+      "access": "prepare-confirmation"
+    },
+    {
+      "key": "workspace.read",
+      "name": "fde_workspace_read",
+      "module": "src/workspace-assistant.js",
+      "scopes": [
+        "project",
+        "workspace"
+      ],
+      "access": "read"
+    },
+    {
+      "key": "workspace.focus",
+      "name": "fde_workspace_focus_project",
+      "module": "src/workspace-assistant.js",
+      "scopes": [
+        "workspace"
+      ],
+      "access": "prepare-handoff"
+    },
+    {
+      "key": "host.read",
+      "name": "fde_workshop_read",
+      "module": "src/host.js",
+      "scopes": [
+        "host"
+      ],
+      "access": "read"
+    }
+  ],
+  "resources": [
+    "vendor/project-template/project-template.json"
+  ]
+}

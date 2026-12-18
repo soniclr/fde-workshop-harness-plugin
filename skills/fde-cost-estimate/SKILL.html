@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fde-cost-estimate</title>
+<style>:root{color-scheme:light dark;--ink:#24372f;--muted:#637269;--line:#dce5df;--paper:#fff;--soft:#f4f7f5;--link:#087558}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:1040px;margin:48px auto 88px;padding:0 28px}h1,h2,h3,h4{line-height:1.45;scroll-margin-top:24px}h1{font-size:30px;margin:0 0 1.2em}h2{font-size:22px;margin:2.2em 0 .8em;padding-top:1em;border-top:1px solid var(--line)}h3{font-size:18px;margin:1.6em 0 .6em}p,ul,ol{margin:1em 0}li+li{margin-top:.25em}a{color:var(--link);text-underline-offset:3px}code{font: .9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}pre{padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:auto}pre code{white-space:pre;overflow-wrap:normal}table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}blockquote{margin:1.2em 0;padding:0 18px;border-left:3px solid var(--line);color:var(--muted)}img{max-width:100%;height:auto}hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+@media(max-width:700px){main{padding:0 18px;margin-top:28px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:120px}}
+@media(prefers-color-scheme:dark){:root{--ink:#d7e3dc;--muted:#a0b3a7;--line:#34473b;--paper:#17241d;--soft:#203129;--link:#8ed2b6}}
+@media print{main{margin:0;padding:0}a{color:inherit}pre{white-space:pre-wrap}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h2 id="_1">先复用已经知道的信息</h2>
+<p>用 <code>fde_project_read</code> 查询绑定的 <code>mode</code>、<code>project_id</code> 下本期目标、范围、已有实现安排和专业成果。只估当前交付范围，不因项目有工程目录就补齐整套开发服务。沿已有估算修订时查当前成果版本，并说明本次工作量、单价或范围改变什么。</p>
+<p>如需报价依据或资料正文，先用 <code>fde_project_sources</code> 列出本会话获准资料，再以真实 <code>source_ids</code> 读取。工具不读取目录、不执行客户程序。材料路径或附件回执不证明已读正文。使用用户提供的费率或可追溯资料；不照抄别的项目价格，不编市场人日价、模型 Token 单价或税率。</p>
+<h2 id="_2">让每一行都能核算</h2>
+<p>每行写业务工作名、数量、单位、每单位价格、一次性 <code>once</code> 或月度 <code>monthly</code>、数量与价格的来源。未知数量或单价用 <code>null</code>，不能补 0。0 仅用于明确无费用的行。月费必须说明估算月数，不能把月单价当项目总价。</p>
+<p><code>pricing.method</code> 默认 <code>cost</code>，只测成本；需要报价时请区分 <code>markup</code>（以成本为分母的加成率）和 <code>margin</code>（以收入为分母的目标毛利率，小于100%）。二者不能混用。预备费、折扣和税率均是待核对的本次输入，不是工具提供的行业标准；税率未填表示未计税，不代表免税。仅成本测算不设置报价折扣或税率。</p>
+<p>调用 <code>fde_project_analyze</code>，显式传绑定的 <code>mode</code>、<code>project_id</code>，<code>action:'cost'</code>，<code>input</code> 为以下结构，替换示例为当前事实或明确假设：</p>
+<pre><code class="language-json">{&quot;currency&quot;:&quot;CNY&quot;,&quot;items&quot;:[{&quot;name&quot;:&quot;本期实施工作&quot;,&quot;quantity&quot;:null,&quot;unit&quot;:&quot;人日&quot;,&quot;unit_price&quot;:null,&quot;cadence&quot;:&quot;once&quot;,&quot;source&quot;:&quot;待本人补充工作量与单价依据&quot;}],&quot;months&quot;:null,&quot;contingency_pct&quot;:0,&quot;pricing&quot;:{&quot;method&quot;:&quot;cost&quot;,&quot;rate_pct&quot;:0},&quot;discount_pct&quot;:0,&quot;tax_pct&quot;:null,&quot;assumptions&quot;:&quot;仅估本期范围，未知项待核对&quot;}
+</code></pre>
+<p>人民币金额精确到分，数量最多4位小数，百分比最多4位小数；每行先按单期四舍五入到分，月费再乘月数，各项调整逐步取分。不作汇率换算。计算工具只读，核对返回的行成本、已知小计、完整成本、定价公式与 <code>missing_inputs</code>；缺项时完整金额保持空值，不能把已知小计称为完整承诺报价。未指定税率时只报告已知的未税价，不能补算含税价。</p>
+<h2 id="_3">留下可修订的测算</h2>
+<p>用 <code>fde_project_propose</code> 的 <code>professional_estimate</code>，<code>data</code> 包括 <code>title</code>、<code>summary</code>、Markdown <code>body</code>、<code>source_refs</code>、<code>calculation</code>。<code>calculation</code> 传计算输入，不能传手算总价、<code>result</code> 或 <code>normalized</code> 包装；服务端保存前重新计算。来源只放实际引用的真实 <code>{record_id}</code> 或当前对话获准资料 <code>{source_id}</code>，不放裸路径。已有估算修订用查询取得的当前版本 <code>data.id</code>。</p>
+<p>正文列清范围、一次性与经常性费用、月数、定价方法、假设、缺项和未覆盖成本。计算输入和复算结果表由系统附加，正文只解释范围、假设与待核项，不重复抄写计算表。本人在当前对话「查看修改 → 核对并保存这份修改」后据实际回执说明成果与版本。成果仍为测算草案，不发送客户、不确认合同、不批准预算。服从当前 <code>candidate_contract</code> 与候选工具的 <code>kind</code> 枚举。只读角色或限制角色未允许 <code>professional_estimate</code> 时仅返回输入清单和有依据的草稿，可建议切回默认「项目助手」再审核保存，不试提交、不自行切角色或项目；分析工具不存在时不冒称已算出完整报价。</p>
+</main>
+</body>
+</html>

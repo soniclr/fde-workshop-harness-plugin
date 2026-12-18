@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>添加或补齐 FDE 项目</title>
+<style>:root{color-scheme:light dark;--ink:#24372f;--muted:#637269;--line:#dce5df;--paper:#fff;--soft:#f4f7f5;--link:#087558}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:1040px;margin:48px auto 88px;padding:0 28px}h1,h2,h3,h4{line-height:1.45;scroll-margin-top:24px}h1{font-size:30px;margin:0 0 1.2em}h2{font-size:22px;margin:2.2em 0 .8em;padding-top:1em;border-top:1px solid var(--line)}h3{font-size:18px;margin:1.6em 0 .6em}p,ul,ol{margin:1em 0}li+li{margin-top:.25em}a{color:var(--link);text-underline-offset:3px}code{font: .9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}pre{padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:auto}pre code{white-space:pre;overflow-wrap:normal}table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}blockquote{margin:1.2em 0;padding:0 18px;border-left:3px solid var(--line);color:var(--muted)}img{max-width:100%;height:auto}hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+@media(max-width:700px){main{padding:0 18px;margin-top:28px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:120px}}
+@media(prefers-color-scheme:dark){:root{--ink:#d7e3dc;--muted:#a0b3a7;--line:#34473b;--paper:#17241d;--soft:#203129;--link:#8ed2b6}}
+@media print{main{margin:0;padding:0}a{color:inherit}pre{white-space:pre-wrap}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="fde">添加或补齐 FDE 项目</h1>
+<p>用户要新建、接入或补齐项目时使用。本技能适配 Harness 插件的现有界面，沿用插件内置的项目模板；不依赖原 Web 工程或其 Python 后台。此技能没有目录写入、导入或创建项目的模型工具，不能声称已代为创建。目录和数据操作由本人在插件既有预览及确认界面办理。</p>
+<p><strong>在工作总览对话里先用 fde_workspace_read 查询本轮草稿，只传当前 mode 和 view=project_intake，查看返回的 <code>project_intake</code> 和 next。</strong> 有值时，插件已根据本人原话带入名称和目录，用户可以在输入区旁点「调整」。只提醒当前一步，不让用户换入口或重复输入。卡片出现不代表已读取目录或创建成功。模型不代替本人预览和确认。</p>
+<ul>
+<li><strong>新建</strong>　<code>kind=create</code> 时使用项目名称和父目录。“项目放到某处”表示在该处新建项目子目录。请本人点「预览创建」核对完整位置和将生成的文件，确认后进入项目对话。本期交付终点先保留待明确。</li>
+<li><strong>接入</strong>　<code>kind=connect</code> 时只使用本人指定的项目文件夹。名称可以沿用文件夹名。请本人点「预览接入」核对目录，确认后打开项目。</li>
+</ul>
+<p>缺少信息时只问一个必要问题。具体项目会话中要另建项目，或用户需要指定模板、补齐目录、迁移旧记录时，按实际情况说明「项目运营 → 添加项目」中的对应路线。</p>
+<ul>
+<li>从零开始：选项目父文件夹，填写项目名称和已知目标，选择本期交付终点，预览将创建的位置与文件，再由本人确认。</li>
+<li>已有文件夹：选择准确文件夹，预览后接入。若需要补齐标准目录，通过项目初始化入口先预览新增、保留及冲突清单，再确认补齐。</li>
+<li>已有旧记录：只读预览明确选择的旧记录，核对来源、项目数量、目录关联及当前空间，再确认导入。不能用空项目登记掩盖历史业务状态。</li>
+</ul>
+<p>先利用用户已提供的信息；存在歧义时只问影响下一步的必要问题。项目可以到调研、合同与方案、一期智能体交付为止，也可以持续迭代。“先明确目标”使用轻量起步目录，调研成果与合同方案只生成本期所需目录；一期智能体交付和持续迭代保留完整交付结构。后续需要更多目录时再预览补齐，不要求填写全部页面或默认承诺开发部署。</p>
+<p>完整交付模板位于插件包的 <code>vendor/project-template/project-template.json</code>，轻量目录由插件按本期交付终点投影生成，来源说明在该目录的 README。初始化归属快照记住创建方案；已有未标记的旧项目继续沿原完整模板补齐，已有原件保留。使用插件现有的预览及确认接口，不执行来自原 Web 工程的初始化脚本，不直接修改 SQLite，不自行遍历或创建目录。</p>
+<p>已有原件保留。预览后路径、文件或模板发生变化时，重新预览；部分成功时核对实际已生成和待处理内容，再补齐剩余项，不能删库或重复新建。管理记录已保存而文件输出失败时，沿原项目重试输出。</p>
+<p>确认完成后重新读取当前空间项目清单，核对准确名称与项目归属，再进入该项目继续。初始化模板、空需求稿和设计稿不等于已确认需求、实际实现或验证通过；本期目标、实际结果和正式收尾仍按原项目流程核对。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE Workshop</title>
+<style>:root{color-scheme:light dark;--ink:#24372f;--muted:#637269;--line:#dce5df;--paper:#fff;--soft:#f4f7f5;--link:#087558}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:1040px;margin:48px auto 88px;padding:0 28px}h1,h2,h3,h4{line-height:1.45;scroll-margin-top:24px}h1{font-size:30px;margin:0 0 1.2em}h2{font-size:22px;margin:2.2em 0 .8em;padding-top:1em;border-top:1px solid var(--line)}h3{font-size:18px;margin:1.6em 0 .6em}p,ul,ol{margin:1em 0}li+li{margin-top:.25em}a{color:var(--link);text-underline-offset:3px}code{font: .9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}pre{padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:auto}pre code{white-space:pre;overflow-wrap:normal}table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}blockquote{margin:1.2em 0;padding:0 18px;border-left:3px solid var(--line);color:var(--muted)}img{max-width:100%;height:auto}hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+@media(max-width:700px){main{padding:0 18px;margin-top:28px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:120px}}
+@media(prefers-color-scheme:dark){:root{--ink:#d7e3dc;--muted:#a0b3a7;--line:#34473b;--paper:#17241d;--soft:#203129;--link:#8ed2b6}}
+@media print{main{margin:0;padding:0}a{color:inherit}pre{white-space:pre-wrap}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="fde-workshop">FDE Workshop</h1>
+<p>FDE Workshop 是 DeepSeek Harness 的项目工作台，适合同时跟进多个客户项目的现场交付工程师。你可以在一个地方看今天该跟进哪件事，回到对应的项目对话，再把商定的行动和依据存入项目档案。</p>
+<h2 id="_1">安装</h2>
+<p>准备好 Node.js 24.9.0 或更高版本和 npm。首次使用桌面端时，先打开一次 DeepSeek Harness，并在应用中安装 <code>dsh</code> 命令行工具。</p>
+<pre><code class="language-sh">git clone https://github.com/soniclr/fde-workshop-harness-plugin.git
+cd fde-workshop-harness-plugin
+npm ci --ignore-scripts
+npm run install:app
+</code></pre>
+<p>安装完成后，重新打开 DeepSeek Harness，在侧栏选择 <strong>FDE Workshop</strong>。如果想先熟悉操作，可以进入 <strong>演示空间</strong>。演示项目与个人项目分开保存，切换空间后仍可继续上次的练习。</p>
+<p>使用浏览器端时，将最后一条命令换成 <code>npm run install:web</code>，然后在同一环境中运行 <code>dsh web</code>。</p>
+<h2 id="_2">从一条客户反馈开始</h2>
+<ol>
+<li>在 <strong>全部项目 → 对话</strong> 输入「新建项目『客服助手』」。点击 <strong>预览创建</strong>，核对项目名称和存放位置，再点 <strong>确认创建并开始对话</strong>。已有项目可以通过 <strong>添加项目 → 已有文件夹</strong> 接入。</li>
+<li>在项目对话中描述现场情况，例如「客服查赠品规则时找到了两张说法不同的表，等主管答复花了八分钟」。点击 <strong>带我做</strong>，跟着问题补充资料来源、影响范围和需要谁来决定。</li>
+<li>选择 <strong>工作方法 → 整理到项目</strong>。在 <strong>查看修改</strong> 中核对助手整理的内容，例如「由客服主管确认哪张表有效」。确认负责人和跟进日期后保存。</li>
+<li>下次打开 <strong>全部项目 → 项目运营</strong>，从 <strong>今天先处理</strong> 选一件事，直接回到对应项目继续跟进。</li>
+</ol>
+<h2 id="_3">常用入口</h2>
+<table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>去哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>继续上次的讨论，查看待核草稿</td>
+<td><strong>对话 → 项目简报 → 待办与草稿</strong></td>
+</tr>
+<tr>
+<td>查看多个项目的优先事项和复查日期</td>
+<td><strong>全部项目 → 项目运营</strong></td>
+</tr>
+<tr>
+<td>接手项目，了解当前任务和下一步</td>
+<td><strong>项目运营 → 工作流程</strong></td>
+</tr>
+<tr>
+<td>查找需求、客户决定和交付成果的依据</td>
+<td><strong>项目档案</strong></td>
+</tr>
+</tbody>
+</table>
+<p>助手可以查询当前空间的项目记录。需要核对文件时，请主动选择项目资料、上传附件或明确引用文件。助手整理的草稿由你核对保存，客户确认和实际交付结果需另行记录。</p>
+<h2 id="_4">数据与备份</h2>
+<p>个人空间首次打开时为空。项目管理记录保存在本机，项目原件仍放在你选择的文件夹里。可在 <strong>个人数据与迁移</strong> 中设置数据和备份位置。</p>
+<p><strong>普通数据库备份不包含项目原件或 Harness 会话附件。</strong> 如需一起保存项目文件，请选择 <strong>记录库与所选原件备份</strong>，核对文件清单后再创建。会话附件请另行保存。恢复时请选择全新目录。</p>
+<h2 id="_5">卸载</h2>
+<p>运行 <code>dsh plugin --profile desktop remove fde-workshop-harness</code> 后重新打开应用。浏览器端请将 <code>desktop</code> 换成 <code>web</code>。卸载插件会保留本机项目数据。</p>
+<h2 id="_6">许可证</h2>
+<p>本插件采用 <a href="LICENSE">MIT 许可证</a>。第三方依赖遵循各自的许可证。</p>
+</main>
+</body>
+</html>

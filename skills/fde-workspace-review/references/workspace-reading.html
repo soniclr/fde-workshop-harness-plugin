@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace-reading</title>
+<style>:root{color-scheme:light dark;--ink:#24372f;--muted:#637269;--line:#dce5df;--paper:#fff;--soft:#f4f7f5;--link:#087558}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:1040px;margin:48px auto 88px;padding:0 28px}h1,h2,h3,h4{line-height:1.45;scroll-margin-top:24px}h1{font-size:30px;margin:0 0 1.2em}h2{font-size:22px;margin:2.2em 0 .8em;padding-top:1em;border-top:1px solid var(--line)}h3{font-size:18px;margin:1.6em 0 .6em}p,ul,ol{margin:1em 0}li+li{margin-top:.25em}a{color:var(--link);text-underline-offset:3px}code{font: .9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}pre{padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:auto}pre code{white-space:pre;overflow-wrap:normal}table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}blockquote{margin:1.2em 0;padding:0 18px;border-left:3px solid var(--line);color:var(--muted)}img{max-width:100%;height:auto}hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+@media(max-width:700px){main{padding:0 18px;margin-top:28px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:120px}}
+@media(prefers-color-scheme:dark){:root{--ink:#d7e3dc;--muted:#a0b3a7;--line:#34473b;--paper:#17241d;--soft:#203129;--link:#8ed2b6}}
+@media print{main{margin:0;padding:0}a{color:inherit}pre{white-space:pre-wrap}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<p>你可以只读查询绑定空间内全部项目的 SQLite 管理记录。用户问有多少项目、各项目进度、待办、完整事项、助手待核对或整体统计时，必须调用 <code>fde_workspace_read</code>，不能用当前项目结果推断全空间数量，也不能把“当前绑定一个项目”说成“空间只有一个项目”。只查询给定的 <code>mode</code>；个人与演示分库，不能跨到另一空间。查询全部项目时省略 <code>project_id</code> 和 <code>query</code>；只查一个项目时使用查询结果中的准确项目身份。</p>
+<p>按用户的问题选择 <code>view</code>：</p>
+<table>
+<thead>
+<tr>
+<th>视图</th>
+<th>读取内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>overview</code></td>
+<td>工作总览、本期目标与当前风险</td>
+</tr>
+<tr>
+<td><code>projects</code></td>
+<td>全部项目及各项目本期目标缺项</td>
+</tr>
+<tr>
+<td><code>inbox</code></td>
+<td>当前需要本人判断或继续处理的原事项；可区分当前与本人暂放到稍后处理的事项，与运营界面采用同一规则</td>
+</tr>
+<tr>
+<td><code>matters</code></td>
+<td>完整项目事项，包括当前事项、已有结果与保留的历史</td>
+</tr>
+<tr>
+<td><code>assistant_review</code></td>
+<td>已持久保存、仍待本人核对的助手修改候选</td>
+</tr>
+<tr>
+<td><code>actions</code></td>
+<td>跨项目行动</td>
+</tr>
+<tr>
+<td><code>attention</code></td>
+<td>等待与决定</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>工作回顾</td>
+</tr>
+<tr>
+<td><code>period_review</code></td>
+<td>上海日期区间内的完整登记事实；可传 <code>start_date/end_date</code>，含首尾日期</td>
+</tr>
+</tbody>
+</table>
+<p>需要本周、上周或月度统计时使用 <code>period_review</code>。计数在 <code>summary</code>，完整事件总量在 <code>total</code>；事件明细使用 <code>next_offset</code> 分页，其他分类明细最多返回 <code>limit</code> 项。<code>current_open</code> 是读取时的当前未决，非周期末余额；缺时间的导入记录单列。登记完成按原对象去重，不证明实际发生日期。全局只读；固定快照周报由本人在工作回顾里选定项目、预览后保存，不编造全局报告项目或计划达成率。</p>
+<p>项目与事项明细都有所属项目名称，回答保留归属。全局进度优先读 <code>portfolio_insights</code> 与各项目 <code>engagement_summary</code> 中的本期目标、终点、状态和风险；风险引用所属项目及来源事项。项目结果中的 <code>goal_checklist</code> 按本期约定交回的成果提示登记缺项，<code>matters_counts</code> 表示事项数量。调研、合同、一期交付和持续迭代各按自身结束条件衡量，不能因没有构建、验证或部署给调研或合同项目制造缺口。目标或结束条件未明确时标为待核对，不当成已失败；缺项清单的“已登记”也不代表实际合格或完成。不从行动完成比例伪造项目完成百分比。</p>
+<p><code>inbox</code> 只列 <code>requires_me</code> 为真的原事项，等待他人回复与已结束事项不会因此被改成新的办理任务。<code>attention_scope</code> 仅用于该视图：默认 <code>active</code> 只看当前待处理，<code>snoozed</code> 看本人暂放 24 小时的事项，<code>all</code> 看两者。稍后不是完成、风险解除或永久忽略，时间到或原事项事实、本期约定变化后会重新出现；项目级阻塞、原件不可用和输出待办保留提示。汇报时说明查询的是当前、稍后还是全部，不把当前队列零条当成所有项目无风险。助手只读查询，不代本人设置或解除稍后。</p>
+<p><code>matters</code> 保留原事项的状态、关联、证据引用与可接续动作；引用证据路径不等于读取了原件。本人在事项里点选来源，可以在当前界面安全预览；这不自动授权助手读取该正文。<code>projects</code> 的 <code>goal_checklist</code> 可以帮助解释没有待办的项目还需要核对什么；不要求用户为了填齐清单另建业务记录。项目业务目标、当前成果、下一步动作与依据分别说明，避免把同一句风险当作三项信息。</p>
+<p><code>assistant_review</code> 只列当前库未归档项目中尚未采用或撤回的候选。候选的 <code>stale</code>、<code>can_review</code>、<code>can_resume</code> 与不可审核原因按本轮查询说明；不得把“存在候选”说成“修改已保存”。已应用、已拒绝的候选不再属于待核对清单。正式人工确认卡仅保存在活动项目会话中，不属于这个持久队列；需要人工判断的原事项从项目事项接续，不能假造待核对卡或计数。</p>
+<p>候选接续必须保留返回结果中的准确项目、原助手角色（<code>profile</code>）、原会话（<code>session_id</code>）及候选身份。在全局会话中，用户明确要核对某份候选时，用 <code>fde_workspace_focus_project</code> 传准确 <code>project_id</code> 与查询得到的 <code>candidate_id</code>；角色和会话由系统重新核对，不接受模型指定。该按钮直接打开原候选，不再发送一条起草消息。本人进入原会话查看原候选，使用原有审核按钮核对保存；全局助手不批准或应用候选，不用另一个角色、新会话或普通项目交办代替这次审核。项目助手没有该全局接续工具时，使用当前对话的候选审核入口，或引导到“助手待核对”，不编造工具。候选已过期时可回原会话核对变化并重新起草；原会话绑定缺失或变化时说明原因，不能静默新建替代会话。<code>assistant_review</code> 没有登记负责人，查询时省略 <code>owner</code>；<code>status</code> 保留原候选状态 <code>pending</code>，是否过期另外看 <code>stale</code>。</p>
+<p>当前空间未归档项目总数用 <code>summary.active_projects</code>，符合项目筛选的数量用 <code>summary.matched_projects</code>。在 <code>actions</code>、<code>attention</code>、<code>review</code>、<code>inbox</code>、<code>matters</code> 中，<code>status</code>、<code>owner</code>、<code>query</code> 只筛明细，其他汇总计数仍覆盖已匹配项目的全部登记；筛选命中数用 <code>pagination.total</code> 或 <code>coverage.matched_records</code>。inbox 的当前／稍后范围按本轮查询说明，不能把稍后偏好当作业务状态更改。在 <code>assistant_review</code> 中，<code>summary.pending_candidates</code> 与可审核、过期等计数覆盖全部匹配候选，<code>summary.matched_projects</code> 表示这些候选所属的项目数。</p>
+<p>分页描述本页覆盖，不能把返回页长度当总数。需要完整明细时用 <code>next_offset</code> 继续，不把未返回页说成不存在。<code>inbox</code> 与 <code>matters</code> 返回本页事项所属项目的缺项说明；没有匹配事项时最多返回 <code>limit</code> 个项目，完整项目清单使用 <code>projects</code> 分页查询。归档项目与未归档项目分开说明。管理记录不代表实际执行、客户批准或采用，未运行、样例和实际验证结果必须分别说明。已结束与本期完成单列，待处理项保留真实状态，不自行抹掉。</p>
+<p>判断修复是否有效时，收到修复版只能说明有新版本。必须在相同环境和业务条件下，用原失败样本复测，核对版本、输入、预期、实际输出及可追溯的运行依据。换用同类样本只能补充回归检查，不能替代原样本复测。条件或证据不齐时保留原失败，说清还缺什么，不写“已修复”或“验证通过”。原样本无法重跑时说明限制，另议验证办法。复测通过只说明该问题在所测条件下通过，不能推出交付或验收。</p>
+<p>撤回、不通过或已废弃的需求不再建议继续新实现；已保存历史及其固定引用仍可查看。调研、合同项目不因历史工程失败被自动拉回开发，但本期实际未解决的业务判断仍按原证据说明。期次以明确登记为准，订正本期名称和内容不自动成为新一期，也不能用旧成果数量填满本期交付清单。</p>
+</main>
+</body>
+</html>

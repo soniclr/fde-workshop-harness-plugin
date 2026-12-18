@@ -1,0 +1,82 @@
+{
+  "name": "fde-workshop-harness",
+  "version": "0.25.14",
+  "private": true,
+  "license": "MIT",
+  "description": "Native FDE Workshop for DeepSeek Harness, with in-process SQLite",
+  "type": "module",
+  "main": "./src/host.js",
+  "exports": {
+    ".": "./src/host.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "scripts/build.mjs",
+    "scripts/check.mjs",
+    "scripts/install.mjs",
+    "scripts/release-lib.mjs",
+    "scripts/release-list.mjs",
+    "scripts/release-rollback.mjs",
+    "scripts/restore.mjs",
+    "skills",
+    "agent-kit",
+    "vendor",
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md",
+    "README.html"
+  ],
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node --test tests/ui/*.test.cjs",
+    "install:app": "node scripts/install.mjs --profile app",
+    "install:web": "node scripts/install.mjs --profile web",
+    "restore": "node scripts/restore.mjs",
+    "release:list": "node scripts/release-list.mjs",
+    "release:rollback": "node scripts/release-rollback.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "dependencies": {
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "6.5.438"
+  },
+  "fdeRelease": {
+    "dataSchemas": {
+      "core": 2,
+      "professional": 1,
+      "commercial": 1
+    },
+    "features": {
+      "planning": 1
+    }
+  }
+}
